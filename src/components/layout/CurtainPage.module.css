@@ -1,0 +1,7 @@
+.curtain {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  border-radius: 0 0 2.5rem 2.5rem;
+  box-shadow: var(--shadow-curtain);
+}

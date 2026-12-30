@@ -1,0 +1,105 @@
+.footer {
+  --footer-height: 37.5rem;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  min-height: var(--footer-height);
+  /* Reaches under the rounded corners of the page above, see CurtainPage.module.css */
+  margin-top: -2.5rem;
+  padding: 5rem 1rem 1rem;
+  overflow: clip;
+  color: var(--color-white);
+  background: var(--color-navy);
+}
+
+.invite {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  line-height: 0.9;
+}
+
+.burger {
+  align-self: center;
+  justify-self: center;
+  width: auto;
+  height: 13rem;
+}
+
+.end {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .footer {
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5rem 2.5rem 1.25rem;
+  }
+
+  .invite {
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .burger {
+    height: clamp(20rem, 32vw, 27rem);
+    margin-inline-end: 4vw;
+  }
+
+  .end {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Waits behind the page, and only where all of it fits on the screen at once */
+@media (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+  .footer {
+    position: sticky;
+    bottom: 0;
+  }
+
+  /* Keyboard focus can land here while the page still covers it */
+  .footer:has(:focus-visible) {
+    z-index: 2;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .title,
+    .burger {
+      animation: rise linear both;
+      animation-timeline: scroll(root);
+      animation-range: calc(100% - var(--footer-height)) 100%;
+    }
+
+    .title {
+      --rise-from: 30%;
+    }
+
+    .burger {
+      --rise-from: 18%;
+      --rise-scale: 0.8;
+    }
+
+    .footer:has(:focus-visible) :is(.title, .burger) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(var(--rise-from)) scale(var(--rise-scale, 1));
+  }
+}
