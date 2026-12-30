@@ -1,0 +1,93 @@
+[
+  {
+    "id": "garden-stack",
+    "name": "Garden Stack",
+    "description": "Grilled veggie patty, tomato, red onion and double lettuce.",
+    "price": 120,
+    "tag": "vegetarian",
+    "theme": "sky",
+    "images": {
+      "single": { "src": "/images/sandwiches/garden-stack-single.webp", "width": 427, "height": 342 },
+      "double": { "src": "/images/sandwiches/garden-stack-double.webp", "width": 427, "height": 398 },
+      "triple": { "src": "/images/sandwiches/garden-stack-triple.webp", "width": 427, "height": 454 }
+    }
+  },
+  {
+    "id": "classic-cheese",
+    "name": "Classic Cheese",
+    "description": "Beef patty, melted cheddar, caramelised onion, lettuce and house sauce.",
+    "price": 135,
+    "tag": null,
+    "theme": "yellow",
+    "images": {
+      "single": { "src": "/images/sandwiches/classic-cheese-single.webp", "width": 430, "height": 321 },
+      "double": { "src": "/images/sandwiches/classic-cheese-double.webp", "width": 430, "height": 401 },
+      "triple": { "src": "/images/sandwiches/classic-cheese-triple.webp", "width": 430, "height": 481 }
+    }
+  },
+  {
+    "id": "the-smash",
+    "name": "The Smash",
+    "description": "Smashed beef, cheddar, pickles, red onion, lettuce and plenty of house sauce.",
+    "price": 150,
+    "tag": "signature",
+    "theme": "brand",
+    "images": {
+      "single": { "src": "/images/sandwiches/the-smash-single.webp", "width": 516, "height": 544 },
+      "double": { "src": "/images/sandwiches/the-smash-double.webp", "width": 516, "height": 638 },
+      "triple": { "src": "/images/sandwiches/the-smash-triple.webp", "width": 516, "height": 731 }
+    }
+  },
+  {
+    "id": "crispy-chicken",
+    "name": "Crispy Chicken",
+    "description": "Crunchy fried chicken, lettuce, tomato relish and creamy mayo.",
+    "price": 165,
+    "tag": null,
+    "theme": "orange",
+    "images": {
+      "single": { "src": "/images/sandwiches/crispy-chicken-single.webp", "width": 411, "height": 329 },
+      "double": { "src": "/images/sandwiches/crispy-chicken-double.webp", "width": 411, "height": 406 },
+      "triple": { "src": "/images/sandwiches/crispy-chicken-triple.webp", "width": 411, "height": 483 }
+    }
+  },
+  {
+    "id": "fire-jalapeno",
+    "name": "Fire Jalapeño",
+    "description": "Beef patty, cheddar, sliced jalapeños and hot red chilli sauce.",
+    "price": 180,
+    "tag": "spicy",
+    "theme": "red",
+    "images": {
+      "single": { "src": "/images/sandwiches/fire-jalapeno-single.webp", "width": 427, "height": 348 },
+      "double": { "src": "/images/sandwiches/fire-jalapeno-double.webp", "width": 427, "height": 432 },
+      "triple": { "src": "/images/sandwiches/fire-jalapeno-triple.webp", "width": 427, "height": 516 }
+    }
+  },
+  {
+    "id": "truffle-mushroom",
+    "name": "Truffle Mushroom",
+    "description": "Beef patty, sautéed mushrooms, Swiss cheese and truffle mayo.",
+    "price": 205,
+    "tag": null,
+    "theme": "navy",
+    "images": {
+      "single": { "src": "/images/sandwiches/truffle-mushroom-single.webp", "width": 407, "height": 345 },
+      "double": { "src": "/images/sandwiches/truffle-mushroom-double.webp", "width": 407, "height": 421 },
+      "triple": { "src": "/images/sandwiches/truffle-mushroom-triple.webp", "width": 407, "height": 497 }
+    }
+  },
+  {
+    "id": "smoky-beef-bacon",
+    "name": "Smoky Beef Bacon",
+    "description": "Beef patty, crispy beef bacon, cheddar, red onion and barbecue sauce.",
+    "price": 225,
+    "tag": null,
+    "theme": "yellow",
+    "images": {
+      "single": { "src": "/images/sandwiches/smoky-beef-bacon-single.webp", "width": 472, "height": 319 },
+      "double": { "src": "/images/sandwiches/smoky-beef-bacon-double.webp", "width": 472, "height": 386 },
+      "triple": { "src": "/images/sandwiches/smoky-beef-bacon-triple.webp", "width": 472, "height": 453 }
+    }
+  }
+]

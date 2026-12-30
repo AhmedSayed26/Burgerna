@@ -1,0 +1,353 @@
+/* Every --variable without a value here comes from burgerStoryTimeline.js */
+.story {
+  height: 560svh;
+}
+
+.stage {
+  --burger-width: min(78vw, 41svh);
+  --closed-scale: 1.12;
+  --open-scale: 0.84;
+  --open-shift: -11vw;
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 32rem;
+  overflow: hidden;
+  color: var(--color-white);
+  background: radial-gradient(circle at 50% 55%, var(--color-brand-light), var(--color-brand) 70%);
+}
+
+.word {
+  position: absolute;
+  inset-inline: 0;
+  top: 13svh;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: min(31vw, 74svh);
+  line-height: 1;
+  text-transform: uppercase;
+  opacity: var(--word-opacity);
+  transform: scale(var(--word-scale));
+}
+
+/* Shadow the closed burger casts on the ground */
+.burger::before {
+  content: "";
+  position: absolute;
+  top: 111cqi;
+  left: 0;
+  width: 100cqi;
+  height: 18cqi;
+  background: radial-gradient(closest-side, var(--color-navy), transparent);
+  opacity: calc(0.85 * (1 - var(--spread)));
+}
+
+/* Layer offsets below are fractions of the burger's width, via cqi */
+.burger {
+  container-type: inline-size;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--burger-width);
+  height: calc(var(--burger-width) * 1.21);
+  margin-inline-start: calc(var(--burger-width) / -2);
+  margin-top: calc(var(--burger-width) * -0.605);
+  transform: translateX(calc(var(--open-shift) * var(--spread)))
+    scale(calc(var(--closed-scale) + (var(--open-scale) - var(--closed-scale)) * var(--spread)));
+}
+
+.impact {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+/* Hidden until useSmashEntrance drops it in; always visible without JavaScript */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stage[data-entrance="waiting"] :is(.impact, .steam) {
+    opacity: 0;
+  }
+}
+
+/* Its 170 x 150 frame matches the shader in steamRenderer.js */
+.steam {
+  position: absolute;
+  z-index: 2;
+  top: -55cqi;
+  left: -35cqi;
+  width: 170cqi;
+  height: 150cqi;
+  opacity: var(--steam-opacity);
+  transition: opacity 900ms ease-out;
+  pointer-events: none;
+}
+
+.splash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  will-change: transform;
+}
+
+.layer img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1.4cqi 1.3cqi rgb(38 14 4 / 0.5));
+}
+
+.bottom {
+  top: 87cqi;
+  width: 88cqi;
+  transform: translate(-50%, var(--bottom-y));
+}
+
+.pickles {
+  top: 84cqi;
+  width: 80cqi;
+  transform: translate(-50%, var(--pickles-y));
+}
+
+.patty {
+  top: 59cqi;
+  width: 97cqi;
+  transform: translate(-50%, var(--patty-y));
+}
+
+.greens {
+  top: 42cqi;
+  width: 100cqi;
+  transform: translate(-50%, var(--greens-y));
+}
+
+.sauce {
+  top: 40cqi;
+  width: 87cqi;
+  opacity: var(--sauce-opacity);
+  transform: translate(-50%, var(--sauce-y)) scaleY(var(--sauce-scale));
+  transform-origin: top;
+}
+
+.top {
+  z-index: 1; /* closes over the poured sauce */
+  top: 13cqi;
+  width: 95cqi;
+  transform: translate(calc(-50% + var(--top-x)), var(--top-y)) rotate(var(--top-rotate));
+}
+
+.label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 2cqi);
+  display: flex;
+  align-items: center;
+  gap: 2cqi;
+  width: max-content;
+  max-width: 34cqi;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: var(--labels-opacity);
+  transform: translateY(-50%);
+}
+
+.label::before {
+  content: "";
+  flex: none;
+  width: 5cqi;
+  height: 2px;
+  background: currentColor;
+}
+
+.pour {
+  position: absolute;
+  inset: 0;
+  transform: translateY(var(--sauce-y));
+}
+
+/* One still of the pour footage at a time; its size matches NOZZLE_POSITIONS */
+.swirl {
+  position: absolute;
+  top: 8.6cqi;
+  left: 16.4cqi;
+  width: 68cqi;
+  height: 56.8cqi;
+  overflow: hidden;
+  opacity: var(--swirl-opacity);
+  transform: scale(var(--swirl-width), var(--swirl-height));
+  transform-origin: 50% 92%;
+}
+
+.swirl img {
+  max-width: none;
+  height: auto;
+  transform: translate(var(--pour-column), var(--pour-row));
+  will-change: transform;
+}
+
+/* The nozzle sits at 51.6% of the bottle image's width */
+.bottle {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 84cqi;
+  transform: translate(calc(-51.6% + var(--bottle-x)), var(--bottle-y));
+}
+
+.floating {
+  position: absolute;
+  width: clamp(3.25rem, 8.5vw, 8.5rem);
+  opacity: var(--word-opacity);
+  transform: scale(var(--word-scale));
+}
+
+.floating img {
+  width: 100%;
+  height: auto;
+  animation: float 5s ease-in-out infinite alternate;
+}
+
+.onionStart {
+  top: 17%;
+  left: 7%;
+}
+
+.pickleStart {
+  top: 62%;
+  left: 14%;
+}
+
+.pickleStart img {
+  animation-duration: 6.5s;
+}
+
+.onionEnd {
+  top: 60%;
+  right: 13%;
+}
+
+.onionEnd img {
+  animation-duration: 6s;
+}
+
+.pickleEnd {
+  top: 19%;
+  right: 8%;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-1.1rem) rotate(10deg);
+  }
+}
+
+.copy {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 4svh;
+  display: grid;
+  justify-items: center;
+  gap: 0.875rem;
+  text-align: center;
+}
+
+.copy p {
+  max-width: 21rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.intro {
+  opacity: var(--intro-opacity);
+  visibility: var(--intro-visibility);
+}
+
+.outro {
+  opacity: var(--outro-opacity);
+  visibility: var(--outro-visibility);
+}
+
+.caption {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 5svh;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: 1.1;
+}
+
+.layersCaption {
+  opacity: var(--labels-opacity);
+}
+
+.pourCaption {
+  opacity: var(--pour-caption-opacity);
+}
+
+/* The copy moves beside the burger once there is room for both */
+@media (min-width: 1024px) and (min-aspect-ratio: 1) {
+  .stage {
+    --burger-width: min(44vw, 45svh);
+    --closed-scale: 1.3;
+    --open-scale: 1;
+    --open-shift: 0px;
+  }
+
+  .burger {
+    top: 54%;
+  }
+
+  .word {
+    top: 9svh;
+  }
+
+  .copy {
+    inset-inline: 2.5rem auto;
+    bottom: 7svh;
+    justify-items: start;
+    max-width: clamp(13.5rem, 21vw, 17rem);
+    text-align: start;
+  }
+
+  .actions {
+    justify-content: start;
+  }
+
+  /* One row would run into the burger here */
+  @media (max-width: 1279px) {
+    .actions {
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Clears the stacked buttons below it */
+  .pickleStart {
+    top: 46%;
+  }
+
+  .caption {
+    inset-inline: 2.5rem auto;
+    bottom: auto;
+    top: 44%;
+    max-width: 24vw;
+    text-align: start;
+    font-size: var(--text-h1);
+  }
+
+  .label {
+    max-width: 52cqi;
+  }
+}

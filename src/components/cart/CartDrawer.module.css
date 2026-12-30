@@ -1,0 +1,32 @@
+.drawer {
+  width: min(27rem, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  margin-inline-start: auto;
+  color: var(--color-navy);
+  background: var(--color-white);
+  transition:
+    translate 300ms var(--ease-out-soft),
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+
+.drawer:not([open]) {
+  translate: 100% 0;
+}
+
+@starting-style {
+  .drawer[open] {
+    translate: 100% 0;
+  }
+}
+
+.drawer::backdrop {
+  background: rgb(10 36 112 / 0.55);
+}
+
+:global(html):has(.drawer[open]) {
+  overflow: hidden;
+}

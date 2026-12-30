@@ -1,0 +1,12 @@
+{
+  "sizes": [
+    { "id": "single", "name": "Single", "price": 0 },
+    { "id": "double", "name": "Double", "price": 60 },
+    { "id": "triple", "name": "Triple", "price": 110 }
+  ],
+  "extras": [
+    { "id": "pepsi", "name": "Pepsi", "price": 25 },
+    { "id": "fries", "name": "Fries", "price": 40 },
+    { "id": "sauce", "name": "House sauce", "price": 15 }
+  ]
+}

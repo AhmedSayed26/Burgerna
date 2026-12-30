@@ -1,0 +1,46 @@
+.frame {
+  position: relative;
+}
+
+/* Chrome reads cqh as 0 when a flex item's height comes from growing; an absolute box is always definite */
+.measure {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+}
+
+.stack {
+  container-type: inline-size;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  /* Tall burgers shrink so the top bun always stays inside the frame */
+  width: min(95cqw, calc(100cqh * 100 / var(--stack-height)));
+  height: 100%;
+  transform: translateX(-50%);
+  transition: width 300ms var(--ease-out-soft);
+}
+
+.bottomBun,
+.layer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+}
+
+.bottomBun {
+  width: 90cqi;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.layer {
+  transform: translate(-50%, var(--layer-bottom));
+  transition: transform 300ms var(--ease-out-soft);
+}
+
+.layer img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1.4cqi 1.2cqi rgb(38 14 4 / 0.45));
+}

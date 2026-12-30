@@ -1,0 +1,189 @@
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  /* The top clears the header */
+  padding: 5rem 0 1.5rem;
+  overflow: clip;
+  background: var(--color-yellow);
+  transition:
+    background-color 500ms var(--ease-out-soft),
+    color 500ms var(--ease-out-soft);
+}
+
+.scene[data-spicy="true"] {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: min(27vw, 9rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.burger {
+  z-index: 2;
+  flex: 1;
+  width: min(80vw, 24rem);
+  min-height: 14rem;
+  margin-top: -1.5rem;
+}
+
+.ingredients {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1.25rem 1rem 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.ingredient {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: end;
+  width: 8.75rem;
+  text-align: center;
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 4.25rem;
+  cursor: pointer;
+  animation: float 5s ease-in-out infinite;
+}
+
+.picture:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.4rem 0.35rem rgb(38 14 4 / 0.35));
+  transition: scale 200ms var(--ease-out-soft);
+}
+
+.picture:hover:enabled img {
+  scale: 1.06;
+}
+
+.ingredient:nth-child(3n + 2) .picture {
+  animation-delay: -1.7s;
+}
+
+.ingredient:nth-child(3n) .picture {
+  animation-delay: -3.4s;
+}
+
+.order {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-0.5rem) rotate(2deg);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ingredients {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* The ingredients leave the row and float around the burger */
+@media (min-width: 1024px) {
+  .scene {
+    min-height: max(100svh, 45rem);
+    padding-block: 2rem 1.5rem;
+  }
+
+  .title {
+    font-size: min(13vw, 25svh);
+  }
+
+  .burger {
+    width: min(100vw - 43.5rem, max(28rem, 30vw));
+    margin-top: -4.5rem;
+  }
+
+  .ingredients {
+    position: absolute;
+    inset: 4.75rem 0 0;
+    z-index: 1;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .ingredient {
+    --edge: clamp(1.5rem, 4vw, 6rem);
+    --width: clamp(9.5rem, 12.5vw, 13rem);
+    --inner: calc(var(--edge) + var(--width));
+    position: absolute;
+    width: var(--width);
+    pointer-events: auto;
+  }
+
+  .picture {
+    height: clamp(4.25rem, 7vw, 7rem);
+  }
+
+  .ingredient:nth-child(1) {
+    top: 3%;
+    left: var(--edge);
+  }
+
+  .ingredient:nth-child(2) {
+    top: 31%;
+    left: var(--inner);
+  }
+
+  .ingredient:nth-child(3) {
+    top: 61%;
+    left: var(--edge);
+  }
+
+  .ingredient:nth-child(4) {
+    top: 1%;
+    right: var(--edge);
+  }
+
+  .ingredient:nth-child(5) {
+    top: 23%;
+    right: var(--inner);
+  }
+
+  .ingredient:nth-child(6) {
+    top: 45%;
+    right: var(--edge);
+  }
+
+  .ingredient:nth-child(7) {
+    top: 67%;
+    right: var(--inner);
+  }
+
+  .order {
+    z-index: 2;
+    padding-top: 0.75rem;
+  }
+}
