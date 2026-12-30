@@ -1,5 +1,6 @@
 import { ReactLenis } from "lenis/react";
 import { Lalezar, Readex_Pro } from "next/font/google";
+import { getSiteUrl } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -22,18 +23,20 @@ const SMOOTH_SCROLL_OPTIONS = {
 };
 
 export const metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: `${SITE_NAME} | Smash burgers, stacked your way`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  // No title or description here: each page's own ones are used when it is shared.
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | Smash burgers, stacked your way`,
-    description: SITE_DESCRIPTION,
+    url: "./",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {

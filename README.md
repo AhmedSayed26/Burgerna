@@ -21,7 +21,9 @@ npm install
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000). No environment variables are needed.
+Then open [http://localhost:3000](http://localhost:3000). No environment variables are needed for development.
+
+For production, set `SITE_URL` to the public address (for example `https://example.com`) **at build time**. Canonical links, the sitemap, `robots.txt` and share images use it. On Vercel it falls back to the project's production domain; anywhere else it falls back to `http://localhost:3000`.
 
 | Command | What it does |
 | --- | --- |
@@ -68,6 +70,6 @@ Tests sit next to the code they cover, as `*.test.js`.
 - **Sizes and extras prices:** edit `src/data/orderOptions.json`.
 - **Builder ingredients and prices:** edit `src/lib/burgerBuilder.js`. A new ingredient also needs an image in `src/components/burger/ingredientImages.js`.
 - **Colours, type and spacing tokens:** edit the `@theme` block in `src/app/globals.css`, then check `/design-system`.
-- **Site name and description:** edit `src/lib/site.js`.
+- **Site name and description:** edit `src/lib/site.js`. The share image is `src/app/opengraph-image.jpg`, and the icons are `icon.svg`, `favicon.ico` and `apple-icon.png` in the same folder.
 
 Run `npm test` after changing the menu: it checks that every burger has its pictures and that single prices stay between EGP 120 and 250.
